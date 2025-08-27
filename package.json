@@ -1,0 +1,23 @@
+{
+  "name": "remote-oss-security-dev",
+  "version": "1.0.0",
+  "description": "Development environment for Remote OSS security patches",
+  "scripts": {
+    "setup": "./dev-helper.sh setup",
+    "patch": "./dev-helper.sh patch",
+    "build": "./dev-helper.sh build",
+    "test": "./dev-helper.sh test",
+    "package": "./dev-helper.sh package"
+  },
+  "devDependencies": {
+    "ws": "^8.14.0"
+  },
+  "keywords": [
+    "vscode",
+    "remote",
+    "security",
+    "cve-2024-49049"
+  ],
+  "author": "Security Research",
+  "license": "MIT"
+}

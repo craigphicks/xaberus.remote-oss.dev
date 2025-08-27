@@ -1,0 +1,95 @@
+{
+  "folders": [
+    {
+      "name": "Development Kit",
+      "path": "."
+    },
+    {
+      "name": "Extension Source",
+      "path": "./remote-oss-secure"
+    }
+  ],
+  "settings": {
+    "typescript.preferences.includePackageJsonAutoImports": "on",
+    "typescript.suggest.autoImports": true,
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/.git": true,
+      "**/out": false
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/out": true
+    },
+    "remote.OSS.security.enabled": true,
+    "remote.OSS.security.logBlocked": true,
+    "remote.OSS.security.showWarnings": true
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Launch Extension",
+        "type": "extensionHost",
+        "request": "launch",
+        "runtimeExecutable": "${execPath}",
+        "args": [
+          "--extensionDevelopmentPath=${workspaceFolder}/remote-oss-secure"
+        ],
+        "outFiles": [
+          "${workspaceFolder}/remote-oss-secure/out/**/*.js"
+        ],
+        "preLaunchTask": "npm: build"
+      },
+      {
+        "name": "Test WebSocket Client",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder}/test-scenarios/websocket-test-client.js",
+        "console": "integratedTerminal"
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "type": "npm",
+        "script": "build",
+        "group": "build",
+        "presentation": {
+          "panel": "shared"
+        },
+        "options": {
+          "cwd": "${workspaceFolder}/remote-oss-secure"
+        }
+      },
+      {
+        "type": "shell",
+        "label": "Apply Security Patches",
+        "command": "./dev-helper.sh",
+        "args": ["patch"],
+        "group": "build",
+        "presentation": {
+          "panel": "shared"
+        }
+      },
+      {
+        "type": "shell",
+        "label": "Run Security Tests",
+        "command": "./dev-helper.sh",
+        "args": ["test"],
+        "group": "test",
+        "presentation": {
+          "panel": "shared"
+        }
+      }
+    ]
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-vscode.vscode-typescript-next",
+      "dbaeumer.vscode-eslint"
+    ]
+  }
+}

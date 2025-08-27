@@ -1,0 +1,56 @@
+{
+  "contributes": {
+    "configuration": {
+      "title": "Remote OSS Security",
+      "properties": {
+        "remote.OSS.security.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable security filtering for remote WebSocket messages"
+        },
+        "remote.OSS.security.logBlocked": {
+          "type": "boolean",
+          "default": true,
+          "description": "Log blocked commands to output channel"
+        },
+        "remote.OSS.security.showWarnings": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show warning notifications when commands are blocked"
+        },
+        "remote.OSS.security.allowedCommands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Additional commands to allow (advanced users only)"
+        },
+        "remote.OSS.security.blockedCommands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "workbench.action.terminal.newLocal",
+            "workbench.action.terminal.sendSequence",
+            "workbench.action.terminal.new"
+          ],
+          "description": "Commands to block (in addition to built-in dangerous commands)"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "remote-oss.security.showLogs",
+        "title": "Show Security Logs",
+        "category": "Remote OSS"
+      },
+      {
+        "command": "remote-oss.security.toggleEnabled",
+        "title": "Toggle Security Filtering",
+        "category": "Remote OSS"
+      }
+    ]
+  }
+}
