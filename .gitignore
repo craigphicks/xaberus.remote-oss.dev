@@ -112,3 +112,5 @@ __pycache__/
 # Extension development specific
 remote-oss-secure/
 *.vsix
+
+.bash_history

@@ -1,6 +1,14 @@
 // Security-enhanced version of xaberus.remote-oss extension
 // Protects against CVE-2024-49049 by filtering dangerous WebSocket commands
 
+
+// Because TS doesn't know about 'WebEvent' because that is a 
+interface WebSocketEvent {
+    data: any;
+    type?: string;
+}
+
+
 import * as vscode from 'vscode';
 
 // Dangerous commands that should be blocked when coming from remote
